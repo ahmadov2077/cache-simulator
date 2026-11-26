@@ -1,0 +1,9 @@
+# Full cache eviction: 64 B fully associative, 16 B blocks (4 lines), LRU
+# Run:      go run . -size 64 -block 16 -assoc full -v traces/full_eviction.txt
+# Expected: 6 misses, 2 evictions
+0x00
+0x10
+0x20
+0x30
+0x40
+0x00

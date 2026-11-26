@@ -1,0 +1,10 @@
+# LRU vs FIFO: fully associative, 32 B cache, 16 B blocks (2 lines)
+# Run:  go run . -size 32 -block 16 -assoc full -policy lru  -v traces/lru_fifo.txt
+#       go run . -size 32 -block 16 -assoc full -policy fifo -v traces/lru_fifo.txt
+# Expected: LRU  M M H M H -> 2 hits
+#           FIFO M M H M M -> 1 hit
+0x00
+0x10
+0x00
+0x20
+0x00

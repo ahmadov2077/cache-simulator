@@ -1,0 +1,8 @@
+# T2: two blocks that map to the same set (set 0) and keep replacing each other
+# Run:      go run . -size 64 -block 16 -v traces/t2.txt
+# Expected: M M M M -> 0 hits, 0%
+# With 2-way (-assoc 2): M M H H -> 2 hits, 50%
+0x00000000
+0x00000040
+0x00000000
+0x00000040

@@ -1,0 +1,12 @@
+# T1: Patterson & Hennessy, section 5.3 example
+# Word addresses 22, 26, 22, 26, 16, 3, 16, 18 (x4 = byte addresses below)
+# Run:      go run . -size 32 -block 4 -v traces/t1.txt
+# Expected: M M H H M M H M -> 3 hits, 5 misses, 37.5%
+0x00000058
+0x00000068
+0x00000058
+0x00000068
+0x00000040
+0x0000000C
+0x00000040
+0x00000048
