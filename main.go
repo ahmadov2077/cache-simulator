@@ -5,6 +5,7 @@
 //
 //	go run . [flags] tracefile
 //	go run . -size 32 -block 4 -assoc 1 -v traces/t1.txt
+//	go run . -sweep size -csv results/size.csv traces/loop.txt
 package main
 
 import (
@@ -26,12 +27,16 @@ func main() {
 	var assocText string
 	var policy string
 	var verbose bool
+	var sweepKind string
+	var csvPath string
 
 	flag.IntVar(&cacheSize, "size", 1024, "cache size in bytes (power of 2)")
 	flag.IntVar(&blockSize, "block", 16, "block size in bytes (power of 2)")
 	flag.StringVar(&assocText, "assoc", "1", `lines per set: 1 (direct-mapped), 2, 4, ... or "full"`)
 	flag.StringVar(&policy, "policy", "lru", `replacement policy: "lru" or "fifo"`)
 	flag.BoolVar(&verbose, "v", false, "verbose: print the details of every access")
+	flag.StringVar(&sweepKind, "sweep", "", `run many settings, changing one: "size", "block" or "assoc"`)
+	flag.StringVar(&csvPath, "csv", "", "with -sweep: also save the results to this CSV file")
 	flag.Usage = printUsage
 	flag.Parse()
 
@@ -41,6 +46,9 @@ func main() {
 	}
 	tracePath := flag.Arg(0)
 
+	if csvPath != "" && sweepKind == "" {
+		exitWithError(errors.New("-csv only works together with -sweep"))
+	}
 
 	// 2. Build the cache. cache.New checks that the settings make sense.
 	ways, err := parseAssoc(assocText)
@@ -65,7 +73,16 @@ func main() {
 		exitWithError(err)
 	}
 
-	// 4. Send every address to the cache, in order, and print the results.
+	// 4a. Sweep mode: run the trace with many settings and print a table.
+	if sweepKind != "" {
+		err = runSweep(strings.ToLower(sweepKind), config, addresses, csvPath)
+		if err != nil {
+			exitWithError(err)
+		}
+		return
+	}
+
+	// 4b. Normal mode: send every address to the cache, in order, and print the results.
 	printConfig(c, cacheSize, blockSize)
 
 	if verbose {
