@@ -1,0 +1,8 @@
+cache_size,block_size,ways,sets,mapping,policy,accesses,hits,misses,evictions,hit_rate
+1024,4,1,256,direct-mapped,lru,4096,0,4096,3840,0.00
+1024,8,1,128,direct-mapped,lru,4096,2048,2048,1920,50.00
+1024,16,1,64,direct-mapped,lru,4096,3072,1024,960,75.00
+1024,32,1,32,direct-mapped,lru,4096,3584,512,480,87.50
+1024,64,1,16,direct-mapped,lru,4096,3840,256,240,93.75
+1024,128,1,8,direct-mapped,lru,4096,3968,128,120,96.88
+1024,256,1,4,direct-mapped,lru,4096,4032,64,60,98.44

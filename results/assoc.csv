@@ -1,0 +1,8 @@
+cache_size,block_size,ways,sets,mapping,policy,accesses,hits,misses,evictions,hit_rate
+1024,16,1,64,direct-mapped,lru,1024,0,1024,960,0.00
+1024,16,2,32,2-way set-associative,lru,1024,768,256,192,75.00
+1024,16,4,16,4-way set-associative,lru,1024,768,256,192,75.00
+1024,16,8,8,8-way set-associative,lru,1024,768,256,192,75.00
+1024,16,16,4,16-way set-associative,lru,1024,768,256,192,75.00
+1024,16,32,2,32-way set-associative,lru,1024,768,256,192,75.00
+1024,16,64,1,fully associative (64 ways),lru,1024,768,256,192,75.00
